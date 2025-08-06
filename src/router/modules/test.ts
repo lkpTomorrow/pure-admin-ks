@@ -4,7 +4,7 @@ export default {
   meta: {
     icon: "ri/ancient-gate-line",
     // showLink: false,
-    title: "测试页面一级菜单",
+    title: "只有一个二级菜单",
     rank: 9
   },
   children: [
@@ -13,8 +13,18 @@ export default {
       name: "Test",
       component: () => import("@/views/test.vue"),
       meta: {
-        title: "测试页面"
+        title: "测试静态路由页面"
+        // 只有一个二级菜单的时候，默认一级菜单不显示。设置为true，则显示。
+        // showParent: true
       }
     }
+    // {
+    //   path: "/test2/index",
+    //   name: "Test2",
+    //   component: () => import("@/views/test.vue"),
+    //   meta: {
+    //     title: "测试静态路由页面2"
+    //   }
+    // }
   ]
 } satisfies RouteConfigsTable;
