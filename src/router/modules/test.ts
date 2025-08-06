@@ -2,7 +2,8 @@ export default {
   path: "/test",
   redirect: "/test/index",
   meta: {
-    icon: "ri/ancient-gate-line",
+    // icon: "ri/ancient-gate-line",
+    icon: "iconamoon:3d-fill", // 在线icon
     // showLink: false,
     title: "只有一个二级菜单",
     rank: 9
