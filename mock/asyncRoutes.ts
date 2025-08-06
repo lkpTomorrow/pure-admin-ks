@@ -55,6 +55,49 @@ const permissionRouter = {
   ]
 };
 
+const testRouter = {
+  path: "/testAsync",
+  redirect: "/testAsync/index",
+  meta: {
+    // icon: "ri/ancient-gate-line", // 离线
+    icon: "ri:alarm-snooze-fill", // 在线icon
+    title: "动态一个二级菜单",
+    rank: 9
+  },
+  children: [
+    {
+      path: "/testAsync/index",
+      name: "Test",
+      /**
+       * 方案1： 不写component，那么根据path去匹配页面。所以路径要正确。
+       * 方案2：如后面的路由。component传入页面的路径地址。
+       */
+      // component: () => import("@/views/testAsync/index.vue"),
+      meta: {
+        title: "测试动态路由页面"
+        // 只有一个二级菜单的时候，默认一级菜单不显示。设置为true，则显示。
+        // showParent: true
+      }
+    },
+    {
+      path: "/testAsync/index2",
+      name: "Test2",
+      component: "editPage",
+      meta: {
+        title: "views下面"
+      }
+    },
+    {
+      path: "/testAsync/index3",
+      name: "Test3",
+      component: "testAsync/AddPage",
+      meta: {
+        title: "testAsync下面"
+      }
+    }
+  ]
+};
+
 export default defineFakeRoute([
   {
     url: "/get-async-routes",
@@ -62,7 +105,7 @@ export default defineFakeRoute([
     response: () => {
       return {
         success: true,
-        data: [permissionRouter]
+        data: [permissionRouter, testRouter]
       };
     }
   }
